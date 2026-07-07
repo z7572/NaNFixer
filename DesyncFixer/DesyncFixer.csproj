@@ -2,14 +2,11 @@
 	<PropertyGroup>
 		<TargetFramework>net35</TargetFramework>
 		<LangVersion>latest</LangVersion>
-		<AssemblyName>NaNFixer</AssemblyName>
-		<RootNamespace>NaNFixer</RootNamespace>
+		<AssemblyName>DesyncFixer</AssemblyName>
+		<RootNamespace>DesyncFixer</RootNamespace>
 		<Authors>z7572</Authors>
-		<Version>0.0.1</Version>
-		<Product></Product>
+		<Version>1.1.0</Version>
 		<Description>A BepInEx mod for Stick Fight: The Game</Description>
-		<AssemblyVersion></AssemblyVersion>
-		<FileVersion></FileVersion>
 	</PropertyGroup>
 
 	<ItemGroup>

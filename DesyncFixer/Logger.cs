@@ -1,10 +1,10 @@
-﻿global using static NaNFixer.Logger;
+﻿global using static DesyncFixer.Logger;
 using System;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 
-namespace NaNFixer;
+namespace DesyncFixer;
 
 public static class Logger
 {

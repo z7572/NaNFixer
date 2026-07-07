@@ -1,13 +1,12 @@
 ﻿using HarmonyLib;
 using UnityEngine;
 
-namespace NaNFixer;
+namespace DesyncFixer.Patches;
 
-[HarmonyPatch]
-internal class Patches
+internal static class NaNFix
 {
     [HarmonyPatch(typeof(NetworkSyncableObject))]
-    private class NetworkSyncableObjectPatch
+    private static class NetworkSyncableObjectPatch
     {
         private static readonly AccessTools.FieldRef<NetworkSyncableObject, float> timeOfLastPackageRef = AccessTools.FieldRefAccess<NetworkSyncableObject, float>("m_TimeOfLastPackage");
         private static readonly AccessTools.FieldRef<NetworkSyncableObject, float> timeBetweenPackagesRef = AccessTools.FieldRefAccess<NetworkSyncableObject, float>("m_TimeBetweenPackages");
@@ -61,12 +60,12 @@ internal class Patches
             if (float.IsNaN(pos.x) || float.IsNaN(pos.y) || float.IsNaN(pos.z) ||
                 float.IsNaN(rot.x) || float.IsNaN(rot.y) || float.IsNaN(rot.z) || float.IsNaN(rot.w))
             {
-                // 1. 直接无视插值，瞬移到网络传来的最新合法位置
+                // 直接无视插值，瞬移到网络传来的最新合法位置
                 ref var m_EndPos = ref endPosRef(__instance);
 
                 __instance.transform.position = m_EndPos; __instance.transform.rotation = Quaternion.identity;
 
-                // 2. 【关键】清理已经被原方法算出 NaN 的插值变量，防止下一帧再次污染位置！
+                // 清理已经被原方法算出 NaN 的插值变量，防止下一帧再次污染位置
                 ref var m_DistanceToTravel = ref distanceToTravelRef(__instance);
                 ref var m_PositionSpeed = ref positionSpeedRef(__instance);
 
